@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dharun — Data Engineer</title>
+<meta name="description" content="Dharun · Data Engineer at Mode Global. Databricks, Azure, Power BI, Python." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,700;9..144,900&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+:root {
+  --bg: #0c0d0a;
+  --bg-2: #131410;
+  --ink: #ece9e0;
+  --ink-dim: #8a8676;
+  --ink-faint: #4a4738;
+  --rule: #2a2820;
+  --accent: #d4ff3a;
+  --accent-warm: #ff7a45;
+  --paper: #f5f0e3;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.55;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(212, 255, 58, 0.04), transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(255, 122, 69, 0.03), transparent 50%);
+}
+
+::selection { background: var(--accent); color: var(--bg); }
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-feature-settings: "ss01", "ss02";
+}
+
+/* ===== GRAIN OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ===== NAV ===== */
+nav.top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 22px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(12px);
+  background: rgba(12, 13, 10, 0.6);
+  border-bottom: 1px solid var(--rule);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+nav.top .brand {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+nav.top .brand span { color: var(--accent); }
+
+nav.top ul {
+  display: flex;
+  list-style: none;
+  gap: 28px;
+}
+
+nav.top ul a {
+  color: var(--ink-dim);
+  text-decoration: none;
+  transition: color 0.2s;
+  position: relative;
+}
+
+nav.top ul a:hover { color: var(--ink); }
+
+nav.top ul a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+nav.top ul a:hover::before { width: 100%; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  padding: 120px 40px 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.hero .meta-line {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero .meta-line::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.hero h1 {
+  font-size: clamp(56px, 9vw, 128px);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  margin-bottom: 28px;
+}
+
+.hero h1 .accent {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.hero h1 .stamp {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.18em;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--ink-dim);
+  vertical-align: super;
+  margin-left: 12px;
+  text-transform: uppercase;
+}
+
+.hero .tagline {
+  font-size: 21px;
+  color: var(--ink-dim);
+  max-width: 480px;
+  line-height: 1.5;
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+
+.hero .tagline em {
+  color: var(--ink);
+  font-style: italic;
+}
+
+.hero .cta-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  background: transparent;
+  transition: all 0.25s;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.btn.primary:hover {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.btn .arrow { transition: transform 0.25s; }
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* ===== HERO RIGHT — DATA CARD ===== */
+.hero-card {
+  border: 1px solid var(--rule);
+  background: var(--bg-2);
+  padding: 32px;
+  position: relative;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 40px;
+  height: 40px;
+  border-top: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+}
+
+.hero-card::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: -1px;
+  width: 40px;
+  height: 40px;
+  border-bottom: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+}
+
+.hero-card .header {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.hero-card .header .dots {
+  display: flex;
+  gap: 6px;
+}
+
+.hero-card .header .dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+}
+
+.hero-card .header .dots span:first-child { background: var(--accent-warm); }
+.hero-card .header .dots span:nth-child(2) { background: var(--ink-dim); }
+.hero-card .header .dots span:last-child { background: var(--accent); }
+
+.kv { display: flex; }
+.kv .key {
+  color: var(--ink-dim);
+  width: 110px;
+  flex-shrink: 0;
+}
+.kv .val { color: var(--ink); }
+.kv .val .pulse {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 8px;
+  animation: pulse 1.6s infinite;
+  vertical-align: middle;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* ===== SECTION SCAFFOLD ===== */
+section.block {
+  padding: 100px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 60px;
+  border-top: 1px solid var(--rule);
+  padding-top: 32px;
+  margin-bottom: 64px;
+}
+
+.section-head .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.section-head .label::before {
+  content: '';
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.section-head h2 {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.section-head h2 em {
+  font-weight: 500;
+  font-style: italic;
+  color: var(--accent);
+}
+
+/* ===== ABOUT ===== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-grid p {
+  font-size: 22px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: 24px;
+  font-weight: 300;
+}
+
+.about-grid p strong {
+  font-weight: 500;
+  color: var(--accent);
+  font-style: italic;
+}
+
+.about-stats {
+  border-left: 1px solid var(--rule);
+  padding-left: 32px;
+}
+
+.stat {
+  margin-bottom: 32px;
+}
+
+.stat .num {
+  font-family: 'Fraunces', serif;
+  font-size: 56px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.stat .num span { color: var(--accent); font-style: italic; }
+
+.stat .lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+/* ===== EXPERTISE ===== */
+.expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+
+.exp-card {
+  background: var(--bg);
+  padding: 40px 32px;
+  position: relative;
+  transition: background 0.3s;
+}
+
+.exp-card:hover { background: var(--bg-2); }
+
+.exp-card .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--ink-faint);
+  margin-bottom: 16px;
+}
+
+.exp-card h3 {
+  font-size: 28px;
+  font-weight: 400;
+  margin-bottom: 14px;
+  letter-spacing: -0.015em;
+}
+
+.exp-card h3 em {
+  font-weight: 500;
+  font-style: italic;
+  color: var(--accent);
+}
+
+.exp-card p {
+  font-size: 15px;
+  color: var(--ink-dim);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  color: var(--ink-dim);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ===== PROJECTS / SELECTED WORK ===== */
+.work-list { border-top: 1px solid var(--rule); }
+
+.work-item {
+  border-bottom: 1px solid var(--rule);
+  padding: 36px 0;
+  display: grid;
+  grid-template-columns: 80px 1fr 2fr 200px;
+  gap: 32px;
+  align-items: center;
+  cursor: default;
+  transition: padding 0.3s;
+  position: relative;
+}
+
+.work-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 255, 58, 0.04) 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.work-item:hover::before { opacity: 1; }
+.work-item:hover { padding-left: 16px; padding-right: 16px; }
+
+.work-item .idx {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-faint);
+  letter-spacing: 0.1em;
+}
+
+.work-item h4 {
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.work-item h4 em {
+  color: var(--accent);
+  font-weight: 500;
+  font-style: italic;
+}
+
+.work-item p {
+  font-size: 15px;
+  color: var(--ink-dim);
+  line-height: 1.5;
+}
+
+.work-item .stack {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-dim);
+  letter-spacing: 0.05em;
+  text-align: right;
+}
+
+.work-item .stack span {
+  display: block;
+  padding: 3px 0;
+}
+
+/* ===== TOOLBELT ===== */
+.toolbelt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.tool-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  padding: 10px 18px;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  letter-spacing: 0.04em;
+  background: var(--bg-2);
+  transition: all 0.2s;
+  cursor: default;
+  position: relative;
+}
+
+.tool-chip::before {
+  content: '·';
+  margin-right: 8px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.tool-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.tool-cat {
+  margin-bottom: 36px;
+}
+
+.tool-cat h5 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tool-cat h5::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* ===== CONTACT ===== */
+.contact-block {
+  border-top: 1px solid var(--rule);
+  margin-top: 80px;
+  padding-top: 80px;
+  text-align: center;
+  position: relative;
+}
+
+.contact-block .small-mark {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 24px;
+}
+
+.contact-block h2 {
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+
+.contact-block h2 em {
+  color: var(--accent);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.contact-block .sub {
+  font-size: 19px;
+  color: var(--ink-dim);
+  max-width: 540px;
+  margin: 0 auto 48px;
+  font-weight: 300;
+}
+
+.contact-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 48px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  border-top: 1px solid var(--rule);
+  margin-top: 100px;
+  padding: 32px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-dim);
+  letter-spacing: 0.05em;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+footer .pulse {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 8px;
+  animation: pulse 1.6s infinite;
+  vertical-align: middle;
+}
+
+/* ===== ENTRANCE ANIMATIONS ===== */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.fade-up.d1 { animation-delay: 0.1s; }
+.fade-up.d2 { animation-delay: 0.25s; }
+.fade-up.d3 { animation-delay: 0.4s; }
+.fade-up.d4 { animation-delay: 0.55s; }
+.fade-up.d5 { animation-delay: 0.7s; }
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll-triggered */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  nav.top { padding: 16px 24px; }
+  nav.top ul { gap: 18px; }
+  nav.top ul li:nth-child(2) { display: none; }
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 110px 24px 60px;
+    gap: 40px;
+  }
+  section.block { padding: 70px 24px; }
+  .section-head {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .about-stats {
+    border-left: none;
+    border-top: 1px solid var(--rule);
+    padding-left: 0;
+    padding-top: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .about-stats .stat { margin-bottom: 0; }
+  .expertise-grid { grid-template-columns: 1fr; }
+  .work-item {
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+    padding: 24px 0;
+  }
+  .work-item p,
+  .work-item .stack {
+    grid-column: 2;
+    text-align: left;
+  }
+  .work-item h4 { font-size: 22px; }
+  footer {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="top">
+  <div class="brand">DHARUN<span>.</span></div>
+  <ul>
+    <li><a href="#about">about</a></li>
+    <li><a href="#expertise">expertise</a></li>
+    <li><a href="#work">work</a></li>
+    <li><a href="#stack">stack</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div>
+    <div class="meta-line fade-up d1">PORTFOLIO · 2026 · TAMIL NADU, IN</div>
+    <h1 class="fade-up d2">
+      Building<br>
+      <span class="accent">data systems</span><br>
+      that scale.<span class="stamp">⌥ DE</span>
+    </h1>
+    <p class="tagline fade-up d3">
+      Data engineer at <em>Mode Global</em> — designing pipelines, modeling lakehouses,
+      and squeezing performance out of <em>Databricks, Power BI, and Azure</em>.
+    </p>
+    <div class="cta-row fade-up d4">
+      <a href="#work" class="btn primary">
+        Selected work
+        <span class="arrow">→</span>
+      </a>
+      <a href="#contact" class="btn">Get in touch</a>
+    </div>
+  </div>
+
+  <div class="hero-card fade-up d5">
+    <div class="header">
+      <span>~/dharun/status</span>
+      <div class="dots"><span></span><span></span><span></span></div>
+    </div>
+    <div class="kv"><span class="key">role</span><span class="val">Data Engineer</span></div>
+    <div class="kv"><span class="key">company</span><span class="val">Mode Global</span></div>
+    <div class="kv"><span class="key">domain</span><span class="val">Logistics · Supply Chain</span></div>
+    <div class="kv"><span class="key">primary</span><span class="val">Databricks · PySpark</span></div>
+    <div class="kv"><span class="key">platforms</span><span class="val">Azure · Power BI</span></div>
+    <div class="kv"><span class="key">currently</span><span class="val"><span class="pulse"></span>Building lakehouse pipelines</span></div>
+    <div class="kv"><span class="key">open to</span><span class="val">Interesting problems</span></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="block" id="about">
+  <div class="section-head reveal">
+    <div class="label">01 · About</div>
+    <h2>I work where <em>data</em> meets <em>decisions</em>.</h2>
+  </div>
+  <div class="about-grid reveal">
+    <div>
+      <p>
+        I'm a data engineer focused on building <strong>reliable, performant data platforms</strong>
+        for the logistics industry. My day-to-day lives in the
+        Databricks lakehouse — orchestrating PySpark pipelines, modeling fact and dimension tables,
+        and keeping Power BI semantic models honest.
+      </p>
+      <p>
+        I care about the unglamorous parts: <strong>partitioning strategies that actually work</strong>,
+        idempotent jobs, sensible retry logic, and refresh schedules that don't quietly drift.
+        When something runs in 12 minutes instead of 3 hours, that's the win I chase.
+      </p>
+      <p>
+        Recent work has me deep in the Power BI REST API, Azure Logic Apps, JDBC tuning,
+        and the kind of cross-cloud architecture decisions that benefit from
+        <strong>thinking carefully before clicking deploy</strong>.
+      </p>
+    </div>
+    <div class="about-stats">
+      <div class="stat">
+        <div class="num"><span>01</span></div>
+        <div class="lbl">Lakehouse Platform Owned</div>
+      </div>
+      <div class="stat">
+        <div class="num"><span>15×</span></div>
+        <div class="lbl">Pipeline Speedups Shipped</div>
+      </div>
+      <div class="stat">
+        <div class="num"><span>∞</span></div>
+        <div class="lbl">Refreshes Debugged</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERTISE ============ -->
+<section class="block" id="expertise">
+  <div class="section-head reveal">
+    <div class="label">02 · Expertise</div>
+    <h2>Four <em>tracks</em> I keep pushing forward.</h2>
+  </div>
+  <div class="expertise-grid reveal">
+    <div class="exp-card">
+      <div class="num">› TRACK_01</div>
+      <h3>Lakehouse <em>engineering</em></h3>
+      <p>
+        Bronze-silver-gold modeling on Delta Lake. Unity Catalog governance,
+        Auto Loader ingestion, Lakeflow pipelines, and incremental refresh
+        patterns that hold up under real load.
+      </p>
+      <div class="tag-row">
+        <span class="tag">Databricks</span>
+        <span class="tag">Delta Lake</span>
+        <span class="tag">Unity Catalog</span>
+        <span class="tag">PySpark</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="num">› TRACK_02</div>
+      <h3>BI &amp; <em>semantic models</em></h3>
+      <p>
+        Power BI dataset architecture — DirectQuery vs import trade-offs,
+        DAX measures that scale, REST API automation for refreshes,
+        and the kind of model hygiene that prevents 3 a.m. pages.
+      </p>
+      <div class="tag-row">
+        <span class="tag">Power BI</span>
+        <span class="tag">DAX</span>
+        <span class="tag">REST API</span>
+        <span class="tag">Azure AD</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="num">› TRACK_03</div>
+      <h3>Cloud <em>orchestration</em></h3>
+      <p>
+        Azure Logic Apps, Power Automate, and event-driven flows —
+        wiring private Databricks workspaces to enterprise services
+        with attention to networking, IP access lists, and managed identity.
+      </p>
+      <div class="tag-row">
+        <span class="tag">Azure</span>
+        <span class="tag">Logic Apps</span>
+        <span class="tag">Power Automate</span>
+        <span class="tag">VNet · PrivateLink</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="num">› TRACK_04</div>
+      <h3>Performance <em>tuning</em></h3>
+      <p>
+        Photon acceleration audits, JDBC partition tuning, query-plan reading,
+        and notebook refactors that turn multi-hour jobs into minutes.
+        Small changes, big bills saved.
+      </p>
+      <div class="tag-row">
+        <span class="tag">Spark Tuning</span>
+        <span class="tag">Photon</span>
+        <span class="tag">JDBC</span>
+        <span class="tag">Optimization</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="block" id="work">
+  <div class="section-head reveal">
+    <div class="label">03 · Selected Work</div>
+    <h2>A handful of things <em>I've shipped</em>.</h2>
+  </div>
+  <div class="work-list">
+    <div class="work-item reveal">
+      <div class="idx">/01</div>
+      <h4>Power BI <em>refresh automation</em></h4>
+      <p>
+        Python automation hitting the Power BI REST API to trigger
+        full dataset refreshes with transactional commit, parallelism tuning,
+        and Azure AD token auth — replacing brittle manual schedules.
+      </p>
+      <div class="stack">
+        <span>Python · Power BI</span>
+        <span>Azure AD · REST</span>
+      </div>
+    </div>
+
+    <div class="work-item reveal">
+      <div class="idx">/02</div>
+      <h4>Logic App <em>+ Databricks email pipeline</em></h4>
+      <p>
+        End-to-end flow that accepts a payload, kicks off a Databricks job,
+        polls until completion, pulls the resulting CSV from blob,
+        and emails it as an attachment with full error handling.
+      </p>
+      <div class="stack">
+        <span>Logic Apps · Blob</span>
+        <span>Databricks Jobs API</span>
+      </div>
+    </div>
+
+    <div class="work-item reveal">
+      <div class="idx">/03</div>
+      <h4>AI-driven <em>metadata generator</em></h4>
+      <p>
+        Optimized notebook that batches AI calls and parallelizes table
+        processing to generate column descriptions across the catalog —
+        turning an 18-hour job into a 2-hour run with idempotent resume.
+      </p>
+      <div class="stack">
+        <span>Databricks · ai_query</span>
+        <span>Unity Catalog</span>
+      </div>
+    </div>
+
+    <div class="work-item reveal">
+      <div class="idx">/04</div>
+      <h4>Finance <em>data model + lineage</em></h4>
+      <p>
+        Built and documented the fact/dim model behind finance reporting —
+        tracing CTE-heavy notebooks back to canonical tables and
+        producing a clean schema diagram the team actually uses.
+      </p>
+      <div class="stack">
+        <span>SQL · PySpark</span>
+        <span>Miro · Documentation</span>
+      </div>
+    </div>
+
+    <div class="work-item reveal">
+      <div class="idx">/05</div>
+      <h4>JDBC extraction <em>tuning</em></h4>
+      <p>
+        Took a 1.8-hour SOAP-payload table extract down to minutes by
+        right-sizing partitions, fetch size, and bounds — and dropping the
+        gratuitous distinct() at the end.
+      </p>
+      <div class="stack">
+        <span>PySpark · JDBC</span>
+        <span>Performance</span>
+      </div>
+    </div>
+
+    <div class="work-item reveal">
+      <div class="idx">/06</div>
+      <h4>Email orchestration <em>migration</em></h4>
+      <p>
+        Ported a complex SQL Server stored procedure (audit, error,
+        and distribution-list emails) into a clean PySpark function that
+        plugs into the existing Logic App email connector.
+      </p>
+      <div class="stack">
+        <span>SQL · PySpark</span>
+        <span>Logic Apps</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STACK ============ -->
+<section class="block" id="stack">
+  <div class="section-head reveal">
+    <div class="label">04 · Stack</div>
+    <h2>The tools <em>on my belt</em>.</h2>
+  </div>
+
+  <div class="reveal">
+    <div class="tool-cat">
+      <h5>Languages</h5>
+      <div class="toolbelt">
+        <span class="tool-chip">Python</span>
+        <span class="tool-chip">SQL</span>
+        <span class="tool-chip">PySpark</span>
+        <span class="tool-chip">DAX</span>
+        <span class="tool-chip">T-SQL</span>
+        <span class="tool-chip">Bash</span>
+      </div>
+    </div>
+
+    <div class="tool-cat">
+      <h5>Data Platform</h5>
+      <div class="toolbelt">
+        <span class="tool-chip">Databricks</span>
+        <span class="tool-chip">Delta Lake</span>
+        <span class="tool-chip">Unity Catalog</span>
+        <span class="tool-chip">Lakeflow</span>
+        <span class="tool-chip">MLflow</span>
+        <span class="tool-chip">Auto Loader</span>
+      </div>
+    </div>
+
+    <div class="tool-cat">
+      <h5>Cloud &amp; Orchestration</h5>
+      <div class="toolbelt">
+        <span class="tool-chip">Azure</span>
+        <span class="tool-chip">Logic Apps</span>
+        <span class="tool-chip">Power Automate</span>
+        <span class="tool-chip">Azure Functions</span>
+        <span class="tool-chip">Key Vault</span>
+        <span class="tool-chip">Blob Storage</span>
+        <span class="tool-chip">VNet · PrivateLink</span>
+      </div>
+    </div>
+
+    <div class="tool-cat">
+      <h5>BI &amp; Reporting</h5>
+      <div class="toolbelt">
+        <span class="tool-chip">Power BI</span>
+        <span class="tool-chip">Power BI REST API</span>
+        <span class="tool-chip">Power Apps</span>
+        <span class="tool-chip">Tabular Editor</span>
+      </div>
+    </div>
+
+    <div class="tool-cat">
+      <h5>Sources &amp; Integration</h5>
+      <div class="toolbelt">
+        <span class="tool-chip">SQL Server</span>
+        <span class="tool-chip">Oracle NetSuite</span>
+        <span class="tool-chip">PostgreSQL</span>
+        <span class="tool-chip">JDBC</span>
+        <span class="tool-chip">REST APIs</span>
+        <span class="tool-chip">SOAP</span>
+      </div>
+    </div>
+
+    <div class="tool-cat">
+      <h5>Workflow</h5>
+      <div class="toolbelt">
+        <span class="tool-chip">Git</span>
+        <span class="tool-chip">VS Code</span>
+        <span class="tool-chip">Jupyter</span>
+        <span class="tool-chip">Miro</span>
+        <span class="tool-chip">Confluence · Jira</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="block" id="contact">
+  <div class="contact-block reveal">
+    <div class="small-mark">05 · Get in touch</div>
+    <h2>Let's <em>build</em> something.</h2>
+    <p class="sub">
+      Open to interesting data problems, collaborations, or just trading
+      notes about Databricks performance traps. Easiest reach is email.
+    </p>
+    <div class="contact-grid">
+      <a href="mailto:hello@example.com" class="btn primary">
+        Email
+        <span class="arrow">→</span>
+      </a>
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+      <a href="https://github.com/" target="_blank" rel="noopener" class="btn">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div><span class="pulse"></span>SYSTEM ONLINE · Tamil Nadu, IN</div>
+  <div>© 2026 Dharun · Built &amp; deployed on GitHub Pages</div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
